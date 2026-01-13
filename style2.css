@@ -1,0 +1,1346 @@
+/* Reset et styles de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Ubuntu', sans-serif;
+    background: linear-gradient(135deg, #497c94, #6b6e93, #2c5364);
+    color: #f0f0f0;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgba(15, 23, 42, 0.9);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Écrans */
+.screen {
+    display: none;
+    min-height: 600px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Écran de démarrage */
+.start-content {
+    padding: 40px;
+    text-align: center;
+}
+
+.start-content h1 {
+    font-size: 3.5rem;
+    color: #00ff88;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.start-content h2 {
+    font-size: 1.8rem;
+    color: #66ccff;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.intro-box {
+    background-color: rgba(30, 41, 59, 0.8);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.intro-box p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.windows-problem, .linux-solution {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.windows-problem {
+    background-color: rgba(220, 38, 38, 0.2);
+    border-left: 5px solid #dc2626;
+}
+
+.linux-solution {
+    background-color: rgba(34, 197, 94, 0.2);
+    border-left: 5px solid #22c55e;
+}
+
+.windows-problem i, .linux-solution i {
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
+
+.windows-problem i {
+    color: #dc2626;
+}
+
+.linux-solution i {
+    color: #22c55e;
+}
+
+.player-setup {
+    margin-bottom: 40px;
+}
+
+#player-name {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+    font-size: 1.2rem;
+    background-color: rgba(51, 65, 85, 0.8);
+    border: 2px solid #475569;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#player-name:focus {
+    outline: none;
+    border-color: #00ff88;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #00cc66, #00ff88);
+    color: #0f172a;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+}
+
+.btn-primary i {
+    margin-right: 10px;
+}
+
+.game-instructions {
+    background-color: rgba(30, 41, 59, 0.8);
+    border-radius: 10px;
+    padding: 25px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.game-instructions h3 {
+    color: #66ccff;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.game-instructions ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.game-instructions li {
+    padding: 10px 0;
+    border-bottom: 1px solid #475569;
+    font-size: 1.1rem;
+}
+
+.game-instructions li:last-child {
+    border-bottom: none;
+}
+
+/* Écran de jeu */
+.game-header {
+    background-color: #1e293b;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #00ff88;
+}
+
+.player-info h2 {
+    color: #66ccff;
+    font-size: 1.8rem;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #334155;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.stat i {
+    color: #00ff88;
+}
+
+.game-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-box {
+    display: flex;
+    align-items: center;
+    background-color: #334155;
+    padding: 10px 15px;
+    border-radius: 8px;
+    min-width: 120px;
+}
+
+.stat-box i {
+    font-size: 1.8rem;
+    margin-right: 10px;
+}
+
+.stat-box i.fa-virus {
+    color: #dc2626;
+}
+
+.stat-box i.fa-bug {
+    color: #f59e0b;
+}
+
+.stat-box i.fa-terminal {
+    color: #00ff88;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+/* Contenu du jeu */
+.game-content {
+    padding: 20px;
+    position: relative;
+}
+
+.game-section {
+    display: none;
+}
+
+.game-section.active {
+    display: block;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #334155;
+}
+
+.section-header h2 {
+    color: #66ccff;
+    font-size: 1.8rem;
+}
+
+.btn-back {
+    background-color: #475569;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.btn-back:hover {
+    background-color: #64748b;
+}
+
+.btn-back i {
+    margin-right: 8px;
+}
+
+/* Menu principal */
+.menu-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.menu-card {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 5px solid #00ff88;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    background-color: #475569;
+}
+
+.menu-card i {
+    font-size: 2.5rem;
+    color: #66ccff;
+    margin-bottom: 15px;
+}
+
+.menu-card h3 {
+    color: #f0f0f0;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.menu-card p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* Carte des distributions */
+.distro-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.distro-card {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.distro-card.active {
+    border: 3px solid #00ff88;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+}
+
+.distro-card.locked {
+    opacity: 0.7;
+    filter: grayscale(0.5);
+}
+
+.distro-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 2.5rem;
+}
+
+.distro-icon.windows {
+    background-color: #0078d7;
+    color: white;
+}
+
+.distro-icon.ubuntu {
+    background-color: #dd4814;
+    color: white;
+}
+
+.distro-icon.fedora {
+    background-color: #294172;
+    color: white;
+}
+
+.distro-icon.kali {
+    background-color: #557c94;
+    color: white;
+}
+
+.distro-icon.arch {
+    background-color: #1793d1;
+    color: white;
+}
+
+.distro-icon.debian {
+    background-color: #d70751;
+    color: white;
+}
+
+.distro-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #f0f0f0;
+}
+
+.distro-status {
+    color: #00ff88;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.distro-desc {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.unlock-req {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+.path-line {
+    width: 5px;
+    height: 30px;
+    background-color: #475569;
+    border-radius: 2px;
+}
+
+/* Apprentissage des commandes */
+.learn-container {
+    margin-top: 20px;
+}
+
+.distro-selector {
+    margin-bottom: 30px;
+}
+
+.distro-selector h3 {
+    margin-bottom: 15px;
+    color: #66ccff;
+}
+
+.distro-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.distro-btn {
+    background-color: #475569;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.distro-btn:hover {
+    background-color: #64748b;
+}
+
+.distro-btn.active {
+    background-color: #00ff88;
+    color: #0f172a;
+}
+
+.commands-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.commands-list {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.commands-list h3 {
+    color: #66ccff;
+    margin-bottom: 20px;
+}
+
+.command-item {
+    background-color: #475569;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.command-name {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1.2rem;
+    color: #00ff88;
+}
+
+.command-desc {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.command-status {
+    font-size: 1.5rem;
+    color: #00ff88;
+}
+
+.command-status.not-learned {
+    color: #64748b;
+}
+
+.command-practice {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.command-practice h3 {
+    color: #66ccff;
+    margin-bottom: 20px;
+}
+
+.terminal {
+    background-color: #0f172a;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    font-family: 'Source Code Pro', monospace;
+}
+
+.terminal-header {
+    background-color: #334155;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.terminal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.terminal-buttons span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.close-btn {
+    background-color: #ff5f56;
+}
+
+.minimize-btn {
+    background-color: #ffbd2e;
+}
+
+.maximize-btn {
+    background-color: #27ca3f;
+}
+
+.terminal-title {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.terminal-body {
+    padding: 15px;
+    min-height: 200px;
+}
+
+.terminal-output {
+    margin-bottom: 15px;
+    min-height: 150px;
+    color: #f0f0f0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.terminal-input {
+    display: flex;
+    align-items: center;
+}
+
+.prompt {
+    color: #00ff88;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+#command-input, #mission-command {
+    flex-grow: 1;
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1rem;
+    padding: 5px;
+}
+
+#command-input:focus, #mission-command:focus {
+    outline: none;
+}
+
+.btn-secondary {
+    background-color: #475569;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-secondary:hover {
+    background-color: #64748b;
+}
+
+.btn-secondary i {
+    margin-right: 8px;
+}
+
+/* Mission */
+.mission-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.mission-info, .mission-terminal {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.mission-info h3 {
+    color: #66ccff;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.mission-distro {
+    display: flex;
+    align-items: center;
+    background-color: #475569;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.mission-distro i {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+.mission-description {
+    margin-bottom: 25px;
+}
+
+.mission-description p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.mission-objective {
+    background-color: rgba(245, 158, 11, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.mission-objective h4 {
+    color: #fbbf24;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.mission-reward h4 {
+    color: #22c55e;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.rewards {
+    display: flex;
+    gap: 20px;
+}
+
+.reward {
+    display: flex;
+    align-items: center;
+    background-color: #475569;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.reward i {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+.reward i.fa-star {
+    color: #fbbf24;
+}
+
+.reward i.fa-unlock {
+    color: #00ff88;
+}
+
+.mission-terminal h3 {
+    color: #66ccff;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.mission-controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #00cc66, #00ff88);
+    color: #0f172a;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s;
+    flex-grow: 1;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+}
+
+.btn-help {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.btn-help:hover {
+    background-color: #2563eb;
+}
+
+/* Zone Windows */
+.windows-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.windows-problem-box {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 25px;
+    border: 2px solid #dc2626;
+}
+
+.windows-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.windows-header i {
+    margin-right: 15px;
+    color: #0078d7;
+}
+
+.windows-header h3 {
+    color: #66ccff;
+    font-size: 1.5rem;
+}
+
+.windows-problem {
+    background-color: #475569;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.windows-effect {
+    background-color: rgba(220, 38, 38, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.windows-effect p {
+    color: #fca5a5;
+    font-size: 1.1rem;
+}
+
+.btn-windows {
+    background: linear-gradient(to right, #dc2626, #ef4444);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    transition: all 0.3s;
+}
+
+.btn-windows:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+}
+
+.btn-windows i {
+    margin-right: 10px;
+}
+
+.windows-info {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.windows-info h3 {
+    color: #66ccff;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.windows-info ul {
+    list-style-type: none;
+    margin-bottom: 30px;
+}
+
+.windows-info li {
+    padding: 12px 0;
+    border-bottom: 1px solid #475569;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+.windows-info li:last-child {
+    border-bottom: none;
+}
+
+.windows-info li i {
+    margin-right: 15px;
+    width: 20px;
+    color: #fbbf24;
+}
+
+.windows-tip {
+    background-color: rgba(34, 197, 94, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #22c55e;
+}
+
+.windows-tip h4 {
+    color: #22c55e;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.windows-tip p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.windows-tip p:last-child {
+    margin-bottom: 0;
+}
+
+/* Statistiques */
+.stats-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.player-stats, .distro-stats, .commands-stats {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.player-stats h3, .distro-stats h3, .commands-stats h3 {
+    color: #66ccff;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.stat-item {
+    background-color: #475569;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #00ff88;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.stat-details {
+    flex-grow: 1;
+}
+
+.stat-name {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.distro-progress {
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    height: 20px;
+    background-color: #475569;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, #00cc66, #00ff88);
+    border-radius: 10px;
+    width: 16.66%; /* 1/6 pour Windows seulement */
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.distro-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.distro-list-item {
+    background-color: #475569;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+}
+
+.distro-list-item.unlocked {
+    border: 2px solid #00ff88;
+}
+
+.distro-list-item.locked {
+    opacity: 0.7;
+}
+
+.distro-list-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.distro-list-name {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.distro-list-status {
+    font-size: 0.8rem;
+}
+
+.distro-list-status.unlocked {
+    color: #00ff88;
+}
+
+.distro-list-status.locked {
+    color: #fbbf24;
+}
+
+.commands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.command-stat-item {
+    background-color: #475569;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    border-left: 4px solid #00ff88;
+}
+
+.command-stat-name {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1.2rem;
+    color: #00ff88;
+    margin-bottom: 5px;
+}
+
+.command-stat-distro {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+/* Aide */
+.help-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.help-section {
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.help-section h3 {
+    color: #66ccff;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.help-steps {
+    list-style-type: none;
+    counter-reset: step-counter;
+}
+
+.help-steps li {
+    counter-increment: step-counter;
+    margin-bottom: 25px;
+    padding-left: 50px;
+    position: relative;
+}
+
+.help-steps li:before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 35px;
+    height: 35px;
+    background-color: #00ff88;
+    color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.help-steps li strong {
+    color: #f0f0f0;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.help-steps li p {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.command-help {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.command-item {
+    background-color: #475569;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.command-item code {
+    display: block;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1.3rem;
+    color: #00ff88;
+    margin-bottom: 10px;
+    background-color: #334155;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.command-item p {
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.objectives-list {
+    list-style-type: none;
+}
+
+.objectives-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #475569;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+.objectives-list li:last-child {
+    border-bottom: none;
+}
+
+.objectives-list li i {
+    margin-right: 15px;
+    color: #fbbf24;
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #334155;
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 300px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+    border-left: 5px solid #00ff88;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification.active {
+    display: block;
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+}
+
+.notification-icon {
+    font-size: 2.5rem;
+    margin-right: 20px;
+    color: #00ff88;
+}
+
+.notification-text h3 {
+    color: #00ff88;
+    margin-bottom: 5px;
+    font-size: 1.3rem;
+}
+
+.notification-text p {
+    color: #f0f0f0;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: auto;
+    align-self: flex-start;
+}
+
+.xp-notification {
+    border-left-color: #fbbf24;
+}
+
+.xp-notification .notification-icon {
+    color: #fbbf24;
+}
+
+.xp-notification h3 {
+    color: #fbbf24;
+}
+
+.level-notification {
+    border-left-color: #3b82f6;
+}
+
+.level-notification .notification-icon {
+    color: #3b82f6;
+}
+
+.level-notification h3 {
+    color: #3b82f6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .commands-container, .mission-container, .windows-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .menu-options {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .game-stats {
+        margin-top: 20px;
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .btn-back {
+        margin-top: 15px;
+    }
+    
+    .menu-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .start-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .start-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .game-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .stat-box {
+        width: 100%;
+    }
+    
+    .rewards {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .mission-controls {
+        flex-direction: column;
+    }
+    
+    .notification {
+        min-width: 250px;
+        right: 10px;
+        left: 10px;
+    }
+}

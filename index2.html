@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Hero - Mission Conquête</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Écran de démarrage -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1><i class="fab fa-linux"></i> LINUX HERO</h1>
+                <h2>Mission Conquête</h2>
+                
+                <div class="intro-box">
+                    <p>Dans un monde dominé par Windows, infesté de virus et de limitations, 
+                    vous êtes le héros qui découvrira la puissance de Linux.</p>
+                    
+                    <div class="windows-problem">
+                        <i class="fab fa-windows"></i>
+                        <span>Problèmes: Virus, Bugs, Limitations</span>
+                    </div>
+                    
+                    <div class="linux-solution">
+                        <i class="fab fa-linux"></i>
+                        <span>Solution: Liberté, Contrôle, Puissance</span>
+                    </div>
+                </div>
+                
+                <div class="player-setup">
+                    <input type="text" id="player-name" placeholder="Entrez votre nom de héros" maxlength="20">
+                    <button id="start-game-btn" class="btn-primary">
+                        <i class="fas fa-play"></i> Commencer l'aventure
+                    </button>
+                </div>
+                
+                <div class="game-instructions">
+                    <h3><i class="fas fa-graduation-cap"></i> Objectif du jeu</h3>
+                    <ul>
+                        <li>Échapper au monde Windows infesté</li>
+                        <li>Apprendre les commandes Linux de chaque distribution</li>
+                        <li>Débloquer toutes les distributions Linux</li>
+                        <li>Devenir un véritable héros Linux!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Écran de jeu principal -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <h2><i class="fas fa-user"></i> <span id="display-name">Héros</span></h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Niveau <span id="level">1</span></span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-star"></i>
+                            <span>XP <span id="xp">0</span></span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-shield-alt"></i>
+                            <span id="current-distro">Windows</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <i class="fas fa-virus"></i>
+                        <div>
+                            <div class="stat-label">Virus vaincus</div>
+                            <div class="stat-value" id="viruses-defeated">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-bug"></i>
+                        <div>
+                            <div class="stat-label">Bugs corrigés</div>
+                            <div class="stat-value" id="bugs-fixed">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-terminal"></i>
+                        <div>
+                            <div class="stat-label">Commandes</div>
+                            <div class="stat-value" id="commands-learned">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-content">
+                <!-- Menu principal -->
+                <div id="main-menu" class="game-section active">
+                    <h2><i class="fas fa-home"></i> Quartier Général</h2>
+                    <div class="menu-options">
+                        <div class="menu-card" data-action="map">
+                            <i class="fas fa-map"></i>
+                            <h3>Carte des Distributions</h3>
+                            <p>Explorez les territoires Linux disponibles</p>
+                        </div>
+                        <div class="menu-card" data-action="learn">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Apprendre les Commandes</h3>
+                            <p>Maîtrisez le terminal Linux</p>
+                        </div>
+                        <div class="menu-card" data-action="mission">
+                            <i class="fas fa-crosshairs"></i>
+                            <h3>Lancer une Mission</h3>
+                            <p>Affrontez les problèmes du système</p>
+                        </div>
+                        <div class="menu-card" data-action="windows">
+                            <i class="fab fa-windows"></i>
+                            <h3>Zone Windows</h3>
+                            <p>Combattez virus et bugs (XP facile)</p>
+                        </div>
+                        <div class="menu-card" data-action="stats">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Statistiques</h3>
+                            <p>Consultez votre progression</p>
+                        </div>
+                        <div class="menu-card" data-action="help">
+                            <i class="fas fa-question-circle"></i>
+                            <h3>Aide & Tutoriel</h3>
+                            <p>Instructions du jeu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carte des distributions -->
+                <div id="map-section" class="game-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-map"></i> Carte des Distributions Linux</h2>
+                        <button class="btn-back"><i class="fas fa-arrow-left"></i> Retour</button>
+                    </div>
+                    
+                    <div class="distro-map">
+                        <div class="distro-card active" data-distro="windows">
+                            <div class="distro-icon windows">
+                                <i class="fab fa-windows"></i>
+                            </div>
+                            <h3>Windows</h3>
+                            <p class="distro-status">Territoire actuel</p>
+                            <p class="distro-desc">Monde infesté de virus et limitations</p>
+                        </div>
+                        
+                        <div class="path-line"></div>
+                        
+                        <div class="distro-card locked" data-distro="ubuntu">
+                            <div class="distro-icon ubuntu">
+                                <i class="fab fa-ubuntu"></i>
+                            </div>
+                            <h3>Ubuntu</h3>
+                            <p class="distro-status"><i class="fas fa-lock"></i> Verrouillé</p>
+                            <p class="distro-desc">Convivial, parfait pour les débutants</p>
+                            <div class="unlock-req">Nécessite 100 XP</div>
+                        </div>
+                        
+                        <div class="path-line"></div>
+                        
+                        <div class="distro-card locked" data-distro="fedora">
+                            <div class="distro-icon fedora">
+                                <i class="fas fa-hat-wizard"></i>
+                            </div>
+                            <h3>Fedora</h3>
+                            <p class="distro-status"><i class="fas fa-lock"></i> Verrouillé</p>
+                            <p class="distro-desc">Innovant avec les dernières technologies</p>
+                            <div class="unlock-req">Nécessite 250 XP</div>
+                        </div>
+                        
+                        <div class="path-line"></div>
+                        
+                        <div class="distro-card locked" data-distro="kali">
+                            <div class="distro-icon kali">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <h3>Kali Linux</h3>
+                            <p class="distro-status"><i class="fas fa-lock"></i> Verrouillé</p>
+                            <p class="distro-desc">Spécialisé en sécurité et pentesting</p>
+                            <div class="unlock-req">Nécessite 400 XP</div>
+                        </div>
+                        
+                        <div class="path-line"></div>
+                        
+                        <div class="distro-card locked" data-distro="arch">
+                            <div class="distro-icon arch">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3>Arch Linux</h3>
+                            <p class="distro-status"><i class="fas fa-lock"></i> Verrouillé</p>
+                            <p class="distro-desc">Minimaliste et flexible pour experts</p>
+                            <div class="unlock-req">Nécessite 550 XP</div>
+                        </div>
+                        
+                        <div class="path-line"></div>
+                        
+                        <div class="distro-card locked" data-distro="debian">
+                            <div class="distro-icon debian">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <h3>Debian</h3>
+                            <p class="distro-status"><i class="fas fa-lock"></i> Verrouillé</p>
+                            <p class="distro-desc">Stable et fiable, base de nombreuses distributions</p>
+                            <div class="unlock-req">Nécessite 700 XP</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Apprentissage des commandes -->
+                <div id="learn-section" class="game-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-graduation-cap"></i> Apprentissage des Commandes</h2>
+                        <button class="btn-back"><i class="fas fa-arrow-left"></i> Retour</button>
+                    </div>
+                    
+                    <div class="learn-container">
+                        <div class="distro-selector">
+                            <h3>Sélectionnez une distribution:</h3>
+                            <div class="distro-buttons">
+                                <!-- Les boutons seront générés par JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="commands-container">
+                            <div class="commands-list">
+                                <h3>Commandes disponibles</h3>
+                                <div id="commands-list">
+                                    <!-- Les commandes seront générées par JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="command-practice">
+                                <h3>Zone d'entraînement</h3>
+                                <div class="terminal">
+                                    <div class="terminal-header">
+                                        <div class="terminal-buttons">
+                                            <span class="close-btn"></span>
+                                            <span class="minimize-btn"></span>
+                                            <span class="maximize-btn"></span>
+                                        </div>
+                                        <div class="terminal-title">terminal@linux-hero:~</div>
+                                    </div>
+                                    <div class="terminal-body">
+                                        <div class="terminal-output">
+                                            <p>Tapez une commande Linux pour vous entraîner.</p>
+                                            <p>Tapez "aide" pour voir les commandes disponibles.</p>
+                                            <p>Tapez "retour" pour quitter.</p>
+                                        </div>
+                                        <div class="terminal-input">
+                                            <span class="prompt">$</span>
+                                            <input type="text" id="command-input" placeholder="Tapez votre commande ici...">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="practice-btn" class="btn-secondary">
+                                    <i class="fas fa-play-circle"></i> Démarrer la pratique
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mission -->
+                <div id="mission-section" class="game-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-crosshairs"></i> Mission en cours</h2>
+                        <button class="btn-back"><i class="fas fa-arrow-left"></i> Retour</button>
+                    </div>
+                    
+                    <div class="mission-container">
+                        <div class="mission-info">
+                            <h3 id="mission-title">Mission: Échapper à Windows</h3>
+                            <div class="mission-distro">
+                                <i class="fab fa-windows"></i>
+                                <span>Distribution: <strong id="mission-distro">Windows</strong></span>
+                            </div>
+                            <div class="mission-description">
+                                <p id="mission-description">Un virus bloque votre bureau. Vous devez redémarrer manuellement le système.</p>
+                            </div>
+                            <div class="mission-objective">
+                                <h4><i class="fas fa-bullseye"></i> Objectif:</h4>
+                                <p id="mission-objective">Utilisez la bonne commande Linux pour redémarrer le système.</p>
+                            </div>
+                            <div class="mission-reward">
+                                <h4><i class="fas fa-trophy"></i> Récompense:</h4>
+                                <div class="rewards">
+                                    <div class="reward">
+                                        <i class="fas fa-star"></i>
+                                        <span id="mission-xp">25 XP</span>
+                                    </div>
+                                    <div class="reward">
+                                        <i class="fas fa-unlock"></i>
+                                        <span id="mission-unlock">Débloque Ubuntu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mission-terminal">
+                            <h3><i class="fas fa-terminal"></i> Terminal de mission</h3>
+                            <div class="terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-buttons">
+                                        <span class="close-btn"></span>
+                                        <span class="minimize-btn"></span>
+                                        <span class="maximize-btn"></span>
+                                    </div>
+                                    <div class="terminal-title">mission@linux-hero:~</div>
+                                </div>
+                                <div class="terminal-body">
+                                    <div class="terminal-output" id="mission-output">
+                                        <p>Mission en attente de lancement...</p>
+                                    </div>
+                                    <div class="terminal-input">
+                                        <span class="prompt">$</span>
+                                        <input type="text" id="mission-command" placeholder="Entrez la commande pour accomplir la mission...">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mission-controls">
+                                <button id="start-mission-btn" class="btn-primary">
+                                    <i class="fas fa-play"></i> Lancer la mission
+                                </button>
+                                <button id="abandon-mission-btn" class="btn-secondary">
+                                    <i class="fas fa-times"></i> Abandonner
+                                </button>
+                                <button id="mission-help-btn" class="btn-help">
+                                    <i class="fas fa-question-circle"></i> Aide
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Zone Windows -->
+                <div id="windows-section" class="game-section">
+                    <div class="section-header">
+                        <h2><i class="fab fa-windows"></i> Zone Windows - Territoire Dangereux</h2>
+                        <button class="btn-back"><i class="fas fa-arrow-left"></i> Retour</button>
+                    </div>
+                    
+                    <div class="windows-container">
+                        <div class="windows-problem-box">
+                            <div class="windows-header">
+                                <i class="fab fa-windows fa-2x"></i>
+                                <h3>Problème Windows Rencontré</h3>
+                            </div>
+                            <div class="windows-problem" id="windows-problem">
+                                <p>Chargement du problème...</p>
+                            </div>
+                            <div class="windows-effect">
+                                <p><i class="fas fa-exclamation-triangle"></i> Effet: <span id="windows-effect">Perte de 5 XP</span></p>
+                            </div>
+                            <button id="solve-windows-btn" class="btn-windows">
+                                <i class="fas fa-wrench"></i> Essayer de résoudre le problème
+                            </button>
+                        </div>
+                        
+                        <div class="windows-info">
+                            <h3><i class="fas fa-info-circle"></i> Pourquoi Windows est limité?</h3>
+                            <ul>
+                                <li><i class="fas fa-virus"></i> Vulnérabilité aux virus et malwares</li>
+                                <li><i class="fas fa-exclamation-circle"></i> Plantages fréquents (écran bleu)</li>
+                                <li><i class="fas fa-lock"></i> Limitations de personnalisation</li>
+                                <li><i class="fas fa-dollar-sign"></i> Coûts de licences élevés</li>
+                                <li><i class="fas fa-tachometer-alt"></i> Ralentissements avec le temps</li>
+                            </ul>
+                            
+                            <div class="windows-tip">
+                                <h4><i class="fas fa-lightbulb"></i> Conseil du jeu:</h4>
+                                <p>Utilisez cette zone pour gagner de l'XP facilement et débloquer Ubuntu rapidement!</p>
+                                <p>Chaque problème Windows résolu vous rapporte 5-15 XP.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Statistiques -->
+               <div id="stats-section" class="game-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> Vos Statistiques</h2>
+                        <button class="btn-back"><i class="fas fa-arrow-left"></i> Retour</button>
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="player-stats">
+                            <h3>Progression du Héros</h3>
+                            <div class="stat-grid">
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <div class="stat-name">Nom du héros</div>
+                                        <div class="stat-value" id="stat-name">Héros</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <div class="stat-name">Niveau</div>
+                                        <div class="stat-value" id="stat-level">1</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <div class="stat-name">XP total</div>
+                                        <div class="stat-value" id="stat-xp">0</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-terminal"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <div class="stat-name">Commandes apprises</div>
+                                        <div class="stat-value" id="stat-commands">0</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-virus"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <div class="stat-name">Virus vaincus</div>
+                                        <div class="stat-value" id="stat-viruses">0</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-bug"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <div class="stat-name">Bugs corrigés</div>
+                                        <div class="stat-value" id="stat-bugs">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="distro-stats">
+                            <h3>Distributions Débloquées</h3>
+                            <div class="distro-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="distro-progress"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span id="distro-unlocked">1</span> sur 6 distributions débloquées
+                                </div>
+                            </div>
+                            
+                            <div class="distro-list" id="distro-list">
+                                <!-- Les distributions seront générées par JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="commands-stats">
+                            <h3>Commandes Maîtrisées</h3>
+                            <div class="commands-grid" id="commands-stats">
+                                <!-- Les commandes apprises seront générées par JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Aide -->
+                <div id="help-section" class="game-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-question-circle"></i> Aide & Tutoriel</h2>
+                        <button class="btn-back"><i class="fas fa-arrow-left"></i> Retour</button>
+                    </div>
+                    
+                    <div class="help-container">
+                        <div class="help-section">
+                            <h3><i class="fas fa-info-circle"></i> Comment jouer</h3>
+                            <ol class="help-steps">
+                                <li>
+                                    <strong>Commencez dans la Zone Windows</strong>
+                                    <p>Utilisez la zone Windows pour gagner de l'XP facilement et débloquer Ubuntu.</p>
+                                </li>
+                                <li>
+                                    <strong>Apprenez les commandes Linux</strong>
+                                    <p>Une fois Ubuntu débloqué, allez dans "Apprendre les Commandes" pour maîtriser le terminal.</p>
+                                </li>
+                                <li>
+                                    <strong>Lancez des missions</strong>
+                                    <p>Utilisez vos nouvelles compétences pour accomplir des missions et gagner plus d'XP.</p>
+                                </li>
+                                <li>
+                                    <strong>Débloquez de nouvelles distributions</strong>
+                                    <p>Chaque distribution apporte de nouvelles commandes et défis à relever.</p>
+                                </li>
+                                <li>
+                                    <strong>Devenez un héros Linux</strong>
+                                    <p>Débloquez toutes les distributions et maîtrisez toutes les commandes pour gagner!</p>
+                                </li>
+                            </ol>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h3><i class="fas fa-keyboard"></i> Commandes utiles dans le jeu</h3>
+                            <div class="command-help">
+                                <div class="command-item">
+                                    <code>aide</code>
+                                    <p>Affiche les commandes disponibles dans la zone d'entraînement</p>
+                                </div>
+                                <div class="command-item">
+                                    <code>retour</code>
+                                    <p>Quitte la zone d'entraînement</p>
+                                </div>
+                                <div class="command-item">
+                                    <code>ls</code>
+                                    <p>Affiche le contenu d'un répertoire</p>
+                                </div>
+                                <div class="command-item">
+                                    <code>cd</code>
+                                    <p>Change de répertoire</p>
+                                </div>
+                                <div class="command-item">
+                                    <code>sudo</code>
+                                    <p>Exécute une commande avec les privilèges administrateur</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="help-section">
+                            <h3><i class="fas fa-trophy"></i> Objectifs du jeu</h3>
+                            <ul class="objectives-list">
+                                <li><i class="fas fa-check-circle"></i> Débloquer Ubuntu (100 XP)</li>
+                                <li><i class="fas fa-check-circle"></i> Débloquer Fedora (250 XP)</li>
+                                <li><i class="fas fa-check-circle"></i> Débloquer Kali Linux (400 XP)</li>
+                                <li><i class="fas fa-check-circle"></i> Débloquer Arch Linux (550 XP)</li>
+                                <li><i class="fas fa-check-circle"></i> Débloquer Debian (700 XP)</li>
+                                <li><i class="fas fa-check-circle"></i> Apprendre 10 commandes Linux</li>
+                                <li><i class="fas fa-check-circle"></i> Atteindre le niveau 5</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification de déblocage -->
+                <div id="unlock-notification" class="notification">
+                    <div class="notification-content">
+                        <div class="notification-icon">
+                            <i class="fas fa-unlock-alt"></i>
+                        </div>
+                        <div class="notification-text">
+                            <h3>NOUVELLE DISTRIBUTION DÉBLOQUÉE!</h3>
+                            <p id="unlock-message">Ubuntu est maintenant disponible!</p>
+                        </div>
+                        <button class="notification-close">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Notification de gain d'XP -->
+                <div id="xp-notification" class="notification xp-notification">
+                    <div class="notification-content">
+                        <div class="notification-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="notification-text">
+                            <h3>XP GAGNÉ!</h3>
+                            <p id="xp-message">+25 XP obtenus!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification de niveau -->
+                <div id="level-notification" class="notification level-notification">
+                    <div class="notification-content">
+                        <div class="notification-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="notification-text">
+                            <h3>NOUVEAU NIVEAU!</h3>
+                            <p id="level-message">Vous passez au niveau 2!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script5.js"></script>
+</body>
+</html>
